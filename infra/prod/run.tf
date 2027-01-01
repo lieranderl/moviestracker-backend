@@ -177,8 +177,10 @@ resource "google_cloud_run_v2_service" "web" {
         name = "MT_WEB_JACRED_KEY"
         value_source {
           secret_key_ref {
-            secret  = google_secret_manager_secret.runtime["JACRED_APIKEY"].secret_id
-            version = "latest"
+            secret = google_secret_manager_secret.runtime["JACRED_APIKEY"].secret_id
+            # Pinned as deployed. When rotating, update this before disabling
+            # the old version.
+            version = "2"
           }
         }
       }
